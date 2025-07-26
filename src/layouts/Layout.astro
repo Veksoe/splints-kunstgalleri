@@ -1,0 +1,47 @@
+---
+import "../assets/styles/global.css";
+const {
+	title = "Splints Kunstdrejeri",
+	description = "Online galleri til Splints Kunstdrejeri",
+	url = "http://localhost:4321/",
+	image = "../assets/img/frontpage-hero-splint-in-shop.jpg",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+
+		<title>{title}</title>
+		<meta name="description" content={description} />
+
+		<!-- Favicons -->
+		<link
+			rel="icon"
+			type="image/svg+xml"
+			href="/src/assets/img/logo-white.svg"
+		/>
+
+		<!-- Social (Open Graph) -->
+		<!-- TODO: CHECK IF WORKING???? -->
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={image} />
+		<meta property="og:url" content={url} />
+		<meta property="og:type" content="website" />
+	</head>
+	<body>
+		<slot />
+	</body>
+</html>
+
+<style>
+	/* html,
+	body {
+		margin: 0;
+		width: 100%;
+		height: 100%;
+	} */
+</style>

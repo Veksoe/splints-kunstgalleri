@@ -1,0 +1,133 @@
+---
+import { Image } from "astro:assets";
+import Logo from "../assets/img/logo-white.svg";
+
+import MenuBtn from "phosphor-astro/ListBold.astro";
+import CloseMenuBtn from "phosphor-astro/XBold.astro";
+---
+
+<header>
+    <a href="/" class="logo">
+        <Image
+            src={Logo}
+            alt="Splints kunstgalleri logo"
+            width="70"
+            height="70"
+        />
+    </a>
+    <button class="menubtn" aria-label="Åbn menu">
+        <MenuBtn />
+    </button>
+    <nav>
+        <button class="closebtn" aria-label="Luk menu">
+            <CloseMenuBtn />
+        </button>
+
+        <ul>
+            <li>
+                <a href="/">Forside</a>
+            </li>
+            <li>
+                <a href="/src/pages/online-galleri">Online Galleri</a>
+            </li>
+            <li>
+                <a href="/src/pages/om-splint">Om Splint</a>
+            </li>
+            <li>
+                <a href="/src/pages/events">Events</a>
+            </li>
+            <li>
+                <a href="/src/pages/kontakt">Kontakt</a>
+            </li>
+        </ul>
+    </nav>
+
+    <script type="module">
+        const btn = document.querySelector(".menubtn");
+        const nav = document.querySelector("nav");
+        const close = document.querySelector(".closebtn");
+
+        btn?.addEventListener("click", () => {
+            nav.classList.toggle("open");
+        });
+
+        close?.addEventListener("click", () => {
+            nav.classList.toggle("open");
+        });
+    </script>
+    <style>
+        header {
+            background: var(--color-medium);
+            /* padding: var(--spacing-xxs) var(--spacing-s); */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+        }
+
+        .menubtn,
+        .closebtn {
+            box-shadow: none;
+            padding: 0;
+            background: none;
+        }
+
+        .menubtn:active,
+        .menubtn:hover,
+        .closebtn:active,
+        .closebtn:hover {
+            background: none;
+        }
+
+        .logo {
+            margin: var(--spacing-xxs) var(--spacing-s);
+        }
+
+        .menubtn svg {
+            color: white;
+            margin: var(--spacing-xxs) var(--spacing-s);
+            width: 50px;
+        }
+
+        nav {
+            position: absolute;
+            top: 0;
+            background: var(--color-light);
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            height: 100vh;
+            transform: translateX(105%);
+            transition: 1s;
+        }
+
+        nav.open {
+            transform: translateX(0);
+        }
+
+        .closebtn {
+            display: flex;
+            align-self: end;
+            margin: var(--spacing-m) var(--spacing-s);
+        }
+        .closebtn svg {
+            color: var(--color-text-dark);
+            width: 50px;
+        }
+
+        ul {
+            list-style: none;
+            text-align: center;
+            padding: 0;
+        }
+
+        ul a {
+            text-decoration: none;
+            padding: var(--spacing-xxs);
+            font-size: 1.3rem;
+        }
+    </style>
+</header>

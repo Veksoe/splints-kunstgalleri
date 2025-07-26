@@ -1,0 +1,46 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+
+import { Image } from "astro:assets";
+import HeroImg from "../assets/img/frontpage-hero-splint-in-shop.jpg";
+
+// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
+// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+---
+
+<Layout>
+	<Header />
+	<main>
+		<section class="fullwidth">
+			<div>
+				<h1 class="display">Splints Kunstdrejeri</h1>
+				<h2>Håndværk i træ med sjæl</h2>
+				<p>
+					Velkommen til mit værksted på Fur, hvor drejebænken snurrer
+					og det ene unikke stykke efter det andet tager form. Hver
+					skål, lampe og hylde er skabt med kærlighed til materialet –
+					og respekt for træets naturlige skønhed.
+				</p>
+				<p>
+					Du er altid velkommen til at kigge forbi, når flaget er ude
+					– eller aftale et besøg, så du kan opleve det hele med egne
+					øjne.
+				</p>
+			</div>
+			<Image src={HeroImg} alt="Splints kunstgalleri logo" class="hero" />
+		</section>
+	</main>
+	<style>
+		.display ~ h2 {
+			margin-top: var(--spacing-xxs);
+		}
+
+		.fullwidth > div {
+			margin: var(--spacing-s);
+		}
+		.hero {
+			max-height: 350px;
+		}
+	</style>
+</Layout>
