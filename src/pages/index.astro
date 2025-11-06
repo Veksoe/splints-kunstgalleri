@@ -5,8 +5,17 @@ import Header from "../components/Header.astro";
 import { Image } from "astro:assets";
 import HeroImg from "../assets/img/frontpage-hero-splint-in-shop.jpg";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Carousel from "../components/Carousel.astro";
+
+// Brug billeder fra public/img
+const images = [
+	"/img/slide1.png",
+	"/img/slide2.png",
+	"/img/slide3.png",
+	"/img/slide1.png",
+	"/img/slide2.png",
+	"/img/slide3.png",
+];
 ---
 
 <Layout>
@@ -30,10 +39,15 @@ import HeroImg from "../assets/img/frontpage-hero-splint-in-shop.jpg";
 			</div>
 			<Image src={HeroImg} alt="Splints kunstgalleri logo" class="hero" />
 		</section>
+		<section class="fullwidth">
+			<h2 class="fullwidth">Udvalgte Produkter</h2>
+			<Carousel images={images} />
+		</section>
 	</main>
 	<style>
 		.display ~ h2 {
 			margin-top: var(--spacing-xxs);
+			text-align: left;
 		}
 
 		.fullwidth > div {

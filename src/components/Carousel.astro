@@ -1,0 +1,78 @@
+---
+const { images = [] } = Astro.props;
+---
+
+<section class="fullwidth">
+    <swiper-container
+        loop="true"
+        navigation="true"
+        pagination="true"
+        pagination-clickable="true"
+        space-between="0"
+        effect="coverflow"
+        centered-slides="true"
+        slides-per-view="auto"
+        coverflow-effect-rotate="50"
+        coverflow-effect-stretch="0"
+        coverflow-effect-depth="100"
+        coverflow-effect-modifier="1"
+        coverflow-effect-slide-shadows="true"
+    >
+        {
+            images.map((img: string | null | undefined, i: string) => (
+                <swiper-slide key={i}>
+                    <img
+                        src={img}
+                        alt={`Slide ${i + 1}`}
+                        style="width:100%; height:100%; object-fit:cover; border-radius: var(--border-radius-m)"
+                    />
+                </swiper-slide>
+            ))
+        }
+    </swiper-container>
+
+    <style>
+        swiper-container {
+            width: 100%;
+        }
+
+        swiper-slide {
+            background-position: center;
+            background-size: cover;
+            width: 60vw;
+            height: 50vh;
+            border-radius: var(--border-radius-m);
+        }
+
+        swiper-slide img {
+            display: block;
+            width: 100%;
+        }
+        :global(.swiper-slide-shadow-coverflow) {
+            border-radius: var(--border-radius-m);
+        }
+        swiper-container::part(pagination) {
+            position: static;
+        }
+        swiper-container::part(bullet) {
+            background: var(--color-light);
+            opacity: 1;
+        }
+        swiper-container::part(bullet-active) {
+            background: var(--color-dark);
+            width: 9px;
+            height: 9px;
+        }
+        swiper-container::part(button-prev),
+        swiper-container::part(button-next) {
+            color: var(--color-dark);
+            background: var(--color-light);
+            padding: 12px;
+            border-radius: var(--rounded);
+            width: 50px;
+            height: 50px;
+            box-sizing: border-box;
+            box-shadow: var(--shadow);
+        }
+    </style>
+</section>
