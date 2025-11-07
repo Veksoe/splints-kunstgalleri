@@ -6,6 +6,7 @@ import { Image } from "astro:assets";
 import HeroImg from "../assets/img/frontpage-hero-splint-in-shop.jpg";
 
 import Carousel from "../components/Carousel.astro";
+import Button from "../components/Button.astro";
 
 // Brug billeder fra public/img
 const images = [
@@ -42,6 +43,10 @@ const images = [
 		<section class="fullwidth">
 			<h2 class="fullwidth">Udvalgte Produkter</h2>
 			<Carousel images={images} />
+			<Button link="#" text="Se mit online galleri" />
+		</section>
+		<section>
+			<h2>Events</h2>
 		</section>
 	</main>
 	<style>

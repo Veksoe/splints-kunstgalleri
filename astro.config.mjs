@@ -8,4 +8,5 @@ export default defineConfig({
     base: "./",
     trailingSlash: "always",
     integrations: [vue()],
+    site: 'https://veksoe.github.io',
 });
